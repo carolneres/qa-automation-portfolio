@@ -1,0 +1,28 @@
+{
+  "name": "qa-automation-portfolio",
+  "version": "1.0.0",
+  "description": "Portfólio de automação de testes: E2E com Cypress, API com Postman/Newman e CI com GitHub Actions.",
+  "private": true,
+  "license": "MIT",
+  "author": "Carol Neres",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "cy:open:dev": "cypress open --config-file config/cypress.dev.config.js",
+    "cy:open:hom": "cypress open --config-file config/cypress.hom.config.js",
+    "test:dev": "cypress run --config-file config/cypress.dev.config.js --browser chrome",
+    "test:hom": "cypress run --config-file config/cypress.hom.config.js --browser chrome",
+    "test:api": "newman run postman/collections/ServeRest.postman_collection.json -e postman/environments/ServeRest.postman_environment.json --reporters cli,htmlextra --reporter-htmlextra-export reports/newman/index.html --reporter-htmlextra-title \"ServeRest API — Relatório de Testes\" --reporter-htmlextra-showOnlyFails false --reporter-htmlextra-logs true --timeout-request 15000",
+    "test:e2e": "npm run test:hom && npm run test:dev",
+    "test:all": "npm run test:hom && npm run test:dev && npm run test:api",
+    "postman:generate": "node scripts/generate-postman-collection.js",
+    "postinstall": "cypress install"
+  },
+  "devDependencies": {
+    "cypress": "15.21.2",
+    "cypress-mochawesome-reporter": "5.0.0",
+    "newman": "6.2.3",
+    "newman-reporter-htmlextra": "1.23.1"
+  }
+}

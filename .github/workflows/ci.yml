@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cypress-hom:
+    name: Cypress HOM (caminho feliz)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Executar Cypress HOM
+        uses: cypress-io/github-action@v7
+        with:
+          install: false
+          command: npm run test:hom
+          browser: chrome
+
+      - name: Publicar relatório Cypress HOM
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-hom-report
+          path: |
+            reports/cypress/hom
+            cypress/screenshots/hom
+            cypress/videos/hom
+          if-no-files-found: ignore
+          retention-days: 14
+
+  cypress-dev:
+    name: Cypress DEV (E2E completo)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Executar Cypress DEV
+        uses: cypress-io/github-action@v7
+        with:
+          install: false
+          command: npm run test:dev
+          browser: chrome
+
+      - name: Publicar relatório Cypress DEV
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-dev-report
+          path: |
+            reports/cypress/dev
+            cypress/screenshots/dev
+            cypress/videos/dev
+          if-no-files-found: ignore
+          retention-days: 14
+
+  api-newman:
+    name: API ServeRest (Newman)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Executar suíte de API
+        run: npm run test:api
+
+      - name: Publicar relatório Newman
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-api-report
+          path: reports/newman
+          if-no-files-found: ignore
+          retention-days: 14

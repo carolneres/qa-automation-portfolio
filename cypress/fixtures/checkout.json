@@ -1,0 +1,13 @@
+{
+  "clienteValido": {
+    "firstName": "Carol",
+    "lastName": "Neres",
+    "postalCode": "01310-100"
+  },
+  "mensagens": {
+    "nomeObrigatorio": "First Name is required",
+    "sobrenomeObrigatorio": "Last Name is required",
+    "cepObrigatorio": "Postal Code is required",
+    "pedidoConcluido": "Thank you for your order!"
+  }
+}

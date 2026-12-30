@@ -1,0 +1,23 @@
+{
+  "mochila": {
+    "nome": "Sauce Labs Backpack",
+    "slug": "sauce-labs-backpack",
+    "preco": 29.99
+  },
+  "lanterna": {
+    "nome": "Sauce Labs Bike Light",
+    "slug": "sauce-labs-bike-light",
+    "preco": 9.99
+  },
+  "camiseta": {
+    "nome": "Sauce Labs Bolt T-Shirt",
+    "slug": "sauce-labs-bolt-t-shirt",
+    "preco": 15.99
+  },
+  "ordenacao": {
+    "nomeAz": "az",
+    "nomeZa": "za",
+    "precoMenorMaior": "lohi",
+    "precoMaiorMenor": "hilo"
+  }
+}
