@@ -1,0 +1,29 @@
+# Dependências
+node_modules/
+
+# Relatórios gerados
+reports/
+mochawesome-report/
+newman/
+
+# Evidências do Cypress
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+
+# Cypress
+.cypress-cache/
+cypress.env.json
+
+# Ambiente / SO
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp

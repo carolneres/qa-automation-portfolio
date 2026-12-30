@@ -1,0 +1,9 @@
+{
+  "baseUrl": "https://www.saucedemo.com",
+  "ambiente": "DEV",
+  "usuarioPadrao": "standard_user",
+  "usuarioBloqueado": "locked_out_user",
+  "senha": "secret_sauce",
+  "defaultCommandTimeout": 10000,
+  "descricao": "Ambiente de desenvolvimento: suíte E2E completa com fluxos felizes e negativos."
+}

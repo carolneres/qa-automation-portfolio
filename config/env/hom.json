@@ -1,0 +1,8 @@
+{
+  "baseUrl": "https://www.saucedemo.com",
+  "ambiente": "HOM",
+  "usuarioPadrao": "standard_user",
+  "senha": "secret_sauce",
+  "defaultCommandTimeout": 12000,
+  "descricao": "Ambiente de homologação: smoke do caminho feliz (login e compra)."
+}
