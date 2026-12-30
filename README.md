@@ -227,7 +227,7 @@ O badge no topo deste README aponta para o status atual do pipeline.
 **Carol Neres**  
 Analista de Qualidade / QA
 
-- LinkedIn: [adicione aqui o link do perfil](https://www.linkedin.com/in/seu-perfil)
+- LinkedIn: [carolneres](https://www.linkedin.com/in/carolneres/)
 - GitHub: [carolneres](https://github.com/carolneres)
 
 Este repositório é um portfólio pessoal de estudos e demonstração técnica.
